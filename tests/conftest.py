@@ -23,3 +23,7 @@ def hundred_tax_rate():
 @pytest.fixture
 def more_than_hundred_tax_rate():
     return 120.0
+
+@pytest.fixture
+def base_discount():
+    return 15
