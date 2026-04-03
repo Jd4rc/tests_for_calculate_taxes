@@ -60,3 +60,14 @@ def test_calculate_taxes_with_negative_prices_and_negative_tax_rate(negative_pri
 
 def test_calculate_taxes_with_empty_prices(empty_prices_1, base_tax_rate_1):
     assert calculate_taxes(empty_prices_1, base_tax_rate_1) == []
+
+
+def test_calculate_taxes_with_empty_prices_and_negative_tax_rate(empty_prices_1, negative_tax_rate_1):
+    with pytest.raises(ValueError) as e:
+        calculate_taxes(empty_prices_1, negative_tax_rate_1)
+
+        assert str(e.value) == 'Неверный налоговый процент'
+
+
+def test_calculate_taxes_with_empty_prices_and_zero_tax_rate(empty_prices_1, zero_tax_rate_1):
+    assert calculate_taxes(empty_prices_1, zero_tax_rate_1) == []
