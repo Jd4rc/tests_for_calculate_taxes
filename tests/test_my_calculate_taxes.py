@@ -16,3 +16,13 @@ def test_my_calculate_taxes_with_hundred_tax_rate(base_price, hundred_tax_rate):
 def test_my_calculate_taxes_with_more_than_hundred_tax_rate(base_price, more_than_hundred_tax_rate):
     with pytest.raises(ValueError):
         calculate_taxes(base_price, more_than_hundred_tax_rate)
+
+
+@pytest.mark.parametrize('price, tax_rate, result', [
+    (100.0, 10.0, 110.0),
+    (50.0, 5.0, 52.5),
+    (200.0, 30.0, 260.0),
+    (500.0, 27.0, 635.0)
+])
+def test_my_calculate_taxes(price, tax_rate, result):
+    assert calculate_taxes(price, tax_rate) == result
