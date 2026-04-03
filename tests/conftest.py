@@ -29,6 +29,11 @@ def negative_tax_rate_1():
     return -100.0
 
 @pytest.fixture
+def zero_tax_rate_1():
+    return 0.0
+
+
+@pytest.fixture
 def base_return_calculate_taxes_1(base_tax_rate_1, base_prices_1):
     taxed_prices = []
 
