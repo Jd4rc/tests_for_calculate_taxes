@@ -57,3 +57,7 @@ def base_return_calculate_taxes_3(base_tax_rate_3, base_prices_3):
         taxed_prices.append(base_price_3 + tax)
 
     return taxed_prices
+
+@pytest.fixture
+def negative_prices_1():
+    return [-100.0, -150.0, 200.0, -250.0, 300.0, 350.0, 400.0]
