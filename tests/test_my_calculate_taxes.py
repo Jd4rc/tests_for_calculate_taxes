@@ -26,3 +26,9 @@ def test_my_calculate_taxes_with_more_than_hundred_tax_rate(base_price, more_tha
 ])
 def test_my_calculate_taxes(price, tax_rate, result):
     assert calculate_taxes(price, tax_rate) == result
+
+def test_my_calculate_taxes_with_discount(base_price, base_tax_rate, base_discount):
+    assert calculate_taxes(base_price, base_tax_rate, base_discount) == 102.0
+
+def test_my_calculate_taxes_with_zero_discount(base_price, base_tax_rate):
+    assert calculate_taxes(base_price, base_tax_rate) == 120.0
