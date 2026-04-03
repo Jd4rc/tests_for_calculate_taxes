@@ -1,0 +1,18 @@
+import pytest
+from utils.my_calculate_taxes import calculate_taxes
+
+def test_my_calculate_taxes_with_no_positive_price(no_positive_price, base_tax_rate):
+    with pytest.raises(ValueError):
+        calculate_taxes(no_positive_price, base_tax_rate)
+
+def test_my_calculate_taxes_with_negative_tax_rate(base_price, negative_tax_rate):
+    with pytest.raises(ValueError):
+        calculate_taxes(base_price, negative_tax_rate)
+
+def test_my_calculate_taxes_with_hundred_tax_rate(base_price, hundred_tax_rate):
+    with pytest.raises(ValueError):
+        calculate_taxes(base_price, hundred_tax_rate)
+
+def test_my_calculate_taxes_with_more_than_hundred_tax_rate(base_price, more_than_hundred_tax_rate):
+    with pytest.raises(ValueError):
+        calculate_taxes(base_price, more_than_hundred_tax_rate)
