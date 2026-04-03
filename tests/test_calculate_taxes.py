@@ -56,3 +56,7 @@ def test_calculate_taxes_with_negative_prices_and_negative_tax_rate(negative_pri
         calculate_taxes(negative_prices_1, negative_tax_rate_1)
 
         assert str(e.value) == 'Неверный налоговый процент'
+
+
+def test_calculate_taxes_with_empty_prices(empty_prices_1, base_tax_rate_1):
+    assert calculate_taxes(empty_prices_1, base_tax_rate_1) == []
