@@ -32,3 +32,8 @@ def test_my_calculate_taxes_with_discount(base_price, base_tax_rate, base_discou
 
 def test_my_calculate_taxes_with_zero_discount(base_price, base_tax_rate):
     assert calculate_taxes(base_price, base_tax_rate) == 120.0
+
+
+def test_my_calculate_taxes_with_default_rounding(base_price_1, base_tax_rate_1):
+    assert calculate_taxes(base_price_1, base_tax_rate_1) == 259.0
+
