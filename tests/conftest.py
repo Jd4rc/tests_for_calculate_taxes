@@ -5,6 +5,14 @@ def base_price():
     return 100.0
 
 @pytest.fixture
+def base_price_1():
+    return 202.5615
+
+@pytest.fixture
+def base_tax_rate_1():
+    return 27.861
+
+@pytest.fixture
 def base_tax_rate():
     return 20.0
 
@@ -27,3 +35,7 @@ def more_than_hundred_tax_rate():
 @pytest.fixture
 def base_discount():
     return 15
+
+@pytest.fixture
+def base_rounding():
+    return 5
