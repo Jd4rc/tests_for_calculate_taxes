@@ -37,3 +37,19 @@ def test_my_calculate_taxes_with_zero_discount(base_price, base_tax_rate):
 def test_my_calculate_taxes_with_default_rounding(base_price_1, base_tax_rate_1):
     assert calculate_taxes(base_price_1, base_tax_rate_1) == 259.0
 
+def test_my_calculate_taxes_with_invalid_data_type_prices(invalid_prices, base_tax_rate_1, base_discount, base_rounding):
+    with pytest.raises(TypeError):
+        calculate_taxes(invalid_prices, base_tax_rate_1, base_discount, base_rounding)
+
+def test_my_calculate_taxes_with_invalid_data_type_tax(base_price_1,  invalid_tax_rates, base_discount, base_rounding):
+    with pytest.raises(TypeError):
+        calculate_taxes(base_price_1, invalid_tax_rates, base_discount, base_rounding)
+
+def test_my_calculate_taxes_with_invalid_data_type_discount(base_price_1,  base_tax_rate, invalid_discount, base_rounding):
+    with pytest.raises(TypeError):
+        calculate_taxes(base_price_1, base_tax_rate, invalid_discount, base_rounding)
+
+
+def test_my_calculate_taxes_with_invalid_data_type_rounding(base_price_1, base_tax_rate, base_discount, invalid_rounding):
+    with pytest.raises(TypeError):
+        calculate_taxes(base_price_1, base_tax_rate, base_discount, invalid_rounding)
