@@ -39,3 +39,19 @@ def base_discount():
 @pytest.fixture
 def base_rounding():
     return 5
+
+@pytest.fixture
+def invalid_prices():
+    return '100'
+
+@pytest.fixture
+def invalid_tax_rates():
+    return '28'
+
+@pytest.fixture
+def invalid_discount():
+    return '15.56'
+
+@pytest.fixture
+def invalid_rounding():
+    return '5.78'
