@@ -1,5 +1,18 @@
-def calculate_taxes(price: float, tax_rate: float, discount: int = 0, rounding: int = 2) -> float:
-    if price < 0:
+def calculate_taxes(
+        price: float | int,
+        tax_rate: float | int,
+        discount: int | float = 0,
+        rounding: int | float= 2
+) -> float | int:
+    if not isinstance(price, float | int):
+        raise TypeError
+    elif not isinstance(tax_rate, float | int):
+        raise TypeError
+    elif not isinstance(discount, float | int):
+        raise TypeError
+    elif not isinstance(rounding, int | float):
+        raise TypeError
+    elif price < 0:
         raise ValueError('Неверная цена')
     elif tax_rate < 0 or tax_rate >= 100:
         raise ValueError('Неверный налоговый процент')
